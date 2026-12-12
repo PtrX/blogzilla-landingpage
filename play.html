@@ -4,6 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Blockzilla Runner — Play</title>
+<script>
+  if (navigator.maxTouchPoints > 0 || matchMedia('(any-pointer: coarse)').matches) {
+    location.replace('./game/' + location.search + location.hash);
+  }
+</script>
 <meta name="description" content="Blockzilla Runner — der Browser‑Runner zur Blockzilla‑Folge. Spring ins Portal." />
 <link rel="icon" href="assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -171,35 +176,6 @@
     100%{width:100%}
   }
 
-  /* mobile gate */
-  .mobile-gate{
-    display:none;
-    position:absolute;inset:0;z-index:6;
-    background:rgba(10,6,18,.94);
-    place-items:center;text-align:center;padding:24px;
-  }
-  .mobile-gate.show{display:grid}
-  .mobile-gate-card{
-    max-width:380px;
-    border:1px solid var(--ember);
-    padding:24px;
-    background:rgba(255,122,26,.06);
-  }
-  .mobile-gate-card h3{
-    font-family:'Bungee',sans-serif;font-size:24px;
-    color:var(--ember);letter-spacing:.04em;margin-bottom:14px;
-  }
-  .mobile-gate-card p{
-    font-size:11px;color:var(--ink);line-height:1.6;letter-spacing:.05em;
-    margin-bottom:18px;
-  }
-  .mobile-gate-card button{
-    font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:.18em;
-    padding:10px 14px;background:transparent;color:var(--violet-bright);
-    border:1px solid var(--violet-bright);cursor:pointer;
-  }
-  .mobile-gate-card button:hover{background:rgba(168,85,247,.15)}
-
   /* tiny help footer */
   .footer-hint{
     position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
@@ -247,15 +223,6 @@
       </div>
     </div>
 
-    <!-- Mobile gate — appears on small screens -->
-    <div class="mobile-gate" id="mobileGate">
-      <div class="mobile-gate-card">
-        <h3>⌨ Desktop empfohlen</h3>
-        <p>Blockzilla Runner spielt sich am besten mit Tastatur. Auf dem Desktop sind alle Steuerungen verfügbar — Mobile‑Touch‑Controls kommen bald.</p>
-        <button id="playAnyway">TROTZDEM SPIELEN</button>
-      </div>
-    </div>
-
     <!--
       ============================================================
       DROP YOUR PHASER BUILD HERE
@@ -285,7 +252,7 @@
   </div>
 </main>
 
-<div class="footer-hint">PRESS [ESC] TO PAUSE · BLOCKZILLA RUNNER © 2026</div>
+<div class="footer-hint">ESC ZUM MENÜ · BLOCKZILLA RUNNER © 2026</div>
 
 <script>
   // Hide splash after a beat (replace this with your game's "ready" event)
@@ -302,21 +269,6 @@
       if(sp) sp.classList.add('hide');
     }, 2400);
   });
-
-  // Mobile gate: show on small touch devices unless dismissed
-  (function(){
-    const gate = document.getElementById('mobileGate');
-    const btn = document.getElementById('playAnyway');
-    const isSmall = window.matchMedia('(max-width: 880px)').matches;
-    const isTouch = matchMedia('(hover: none)').matches;
-    if((isSmall || isTouch) && !sessionStorage.getItem('blockzilla-gate-dismissed')){
-      gate.classList.add('show');
-    }
-    btn?.addEventListener('click', ()=>{
-      gate.classList.remove('show');
-      sessionStorage.setItem('blockzilla-gate-dismissed', '1');
-    });
-  })();
 
   // ESC anywhere → back to index
   // (Comment out if your game wants ESC for pause)
